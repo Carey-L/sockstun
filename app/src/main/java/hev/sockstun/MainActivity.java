@@ -9,6 +9,10 @@
 
 package hev.sockstun;
 
+import android.annotation.SuppressLint;
+import android.content.BroadcastReceiver;
+import android.content.IntentFilter;
+import android.os.Build;
 import android.os.Bundle;
 import android.app.Activity;
 import android.content.Intent;
@@ -19,6 +23,8 @@ import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.Toast;
 import android.net.VpnService;
+
+import androidx.core.content.ContextCompat;
 
 public class MainActivity extends Activity implements View.OnClickListener {
 	private Preferences prefs;
@@ -73,6 +79,8 @@ public class MainActivity extends Activity implements View.OnClickListener {
 		  startActivityForResult(intent, 0);
 		else
 		  onActivityResult(0, RESULT_OK, null);
+
+		startListenBroadcast();
 	}
 
 	@Override
@@ -156,4 +164,26 @@ public class MainActivity extends Activity implements View.OnClickListener {
 		prefs.setUdpInTcp(checkbox_udp_in_tcp.isChecked());
 		prefs.setRemoteDns(checkbox_remote_dns.isChecked());
 	}
+
+	@SuppressLint("UnspecifiedRegisterReceiverFlag")
+    private void startListenBroadcast() {
+		BroadcastReceiver mReceiver = new MsgReceiver();
+		IntentFilter mFilter = new IntentFilter(Constant.BROADCAST_ACTION_ACTIVITY);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            registerReceiver(mReceiver, mFilter, Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU ? RECEIVER_EXPORTED : RECEIVER_NOT_EXPORTED);
+        } else {
+			registerReceiver(mReceiver, mFilter);
+		}
+    }
+
+	private class MsgReceiver extends BroadcastReceiver {
+		@Override
+		public void onReceive(Context context, Intent intent) {
+			int msg = intent.getIntExtra("msg", 0);
+			if (msg == Constant.MSG_STATE_STOP_SUCCESS) {
+				prefs.setEnable(false);
+				updateUI();
+			}
+		}
+	};
 }

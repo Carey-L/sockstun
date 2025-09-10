@@ -17,8 +17,13 @@ buildscript {
 	 */
 
 	repositories {
-		jcenter()
+		maven { url 'https://maven.aliyun.com/repository/public' }
+		maven { url 'https://maven.aliyun.com/repository/jcenter' }
+		maven { url 'https://maven.aliyun.com/repository/google' }
+		maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+		mavenCentral()
 		google()
+		jcenter()
 	}
 
 	/**
@@ -43,6 +48,11 @@ buildscript {
 
 allprojects {
 	repositories {
+		maven { url 'https://maven.aliyun.com/repository/public' }
+		maven { url 'https://maven.aliyun.com/repository/jcenter' }
+		maven { url 'https://maven.aliyun.com/repository/google' }
+		maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+		mavenCentral()
 		google()
 		jcenter()
 	}

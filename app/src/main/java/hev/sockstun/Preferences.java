@@ -172,11 +172,11 @@ public class Preferences
 	}
 
 	public int getTunnelMtu() {
-		return 8500;
+		return 1420;
 	}
 
 	public String getTunnelIpv4Address() {
-		return "198.18.0.1";
+		return "10.10.1.86";
 	}
 
 	public int getTunnelIpv4Prefix() {
